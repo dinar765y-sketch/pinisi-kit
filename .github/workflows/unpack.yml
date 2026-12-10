@@ -13,9 +13,13 @@ jobs:
           set -eux
           unzip -o pinisi-kit.zip
           rm -f pinisi-kit.zip
+          mkdir -p workflows-copy
+          cp .github/workflows/render-pinisi.yml workflows-copy/render-pinisi.yml
+          cp .github/workflows/unpack-pinisi.yml workflows-copy/unpack-pinisi.yml || true
           ls -la
-          ls -la workflows-copy/ || true
-          ls -la .github/workflows/ || true
+          ls -la workflows-copy/
+          ls -la .github/workflows/
+          cat workflows-copy/render-pinisi.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
@@ -26,6 +30,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "Unpack pinisi-kit"
+            git commit -m "Unpack pinisi-kit workflows-copy"
             git push
           fi
