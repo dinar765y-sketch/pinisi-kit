@@ -1,0 +1,31 @@
+name: unpack
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack pinisi-kit.zip
+        run: |
+          set -eux
+          unzip -o pinisi-kit.zip
+          rm -f pinisi-kit.zip
+          ls -la
+          ls -la workflows-copy/ || true
+          ls -la .github/workflows/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git reset -- .github/workflows/
+          git checkout -- .github/workflows/
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Unpack pinisi-kit"
+            git push
+          fi
