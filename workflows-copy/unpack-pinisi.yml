@@ -1,0 +1,33 @@
+# Bootstrap: unpack pinisi-kit.zip (upload via GitHub web UI) ke root repo, commit semua
+# KECUALI file workflow (GitHub menolak push Actions yang membuat/mengubah workflow;
+# workflow ditambah manual via web UI). Jalankan sekali: Actions > "Unpack Pinisi".
+# PENTING: git reset workflow HARUS setelah git add -A, dan mencakup SEMUA .github/workflows/.
+name: Unpack Pinisi
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack zip
+        run: |
+          ls -la pinisi-kit.zip
+          unzip -o pinisi-kit.zip
+          rm pinisi-kit.zip
+          ls -la
+          test -f src/videos/04_pinisi_kulit_dulu/script.txt && echo "04_pinisi_kulit_dulu OK" || (echo "04_pinisi_kulit_dulu MISSING"; exit 1)
+          grep -n "LOOK_DOF" src/engine/look/look.ts
+      - name: Commit unpacked tree (never workflow files)
+        run: |
+          git config user.name "pinisi-kit-upload"
+          git config user.email "upload@local"
+          git add -A
+          git reset -q -- .github/workflows/
+          git checkout -- .github/workflows/ 2>/dev/null || true
+          git status --short | head -100
+          git commit -m "Pinisi KIT (04_pinisi_kulit_dulu)" || echo "nothing to commit"
+          git push
