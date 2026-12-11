@@ -8,11 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack pinisi-kit-v2.zip
+      - name: Unpack pinisi-kit-v3.zip
         run: |
           set -eux
-          unzip -o pinisi-kit-v2.zip
-          rm -f pinisi-kit-v2.zip
+          unzip -o pinisi-kit-v3.zip
+          rm -f pinisi-kit-v3.zip
           mkdir -p workflows-copy
           cp .github/workflows/render-pinisi.yml workflows-copy/render-pinisi.yml
           cp .github/workflows/unpack-pinisi.yml workflows-copy/unpack-pinisi.yml || true
@@ -33,4 +33,6 @@ jobs:
             git commit -m "Unpack pinisi-kit workflows-copy"
             git push
           fi
+
+
 
