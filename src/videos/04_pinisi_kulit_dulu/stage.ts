@@ -20,21 +20,21 @@ const anak = (o: Partial<PersonP> = {}): PersonP => ({who: 'anak', p: AN, act: '
 export function stage(f: number): Stage {
   const s = shotAt(f), lf = s.lf, P: PersonP[] = [];
   switch (s.name) {
-    case 'hook1': P.push(tukang({act: 'present', expr: 'smug', gaze: 'cam'}), sawi({act: 'idle', expr: 'neutral'})); break;
-    case 'hook2': P.push(panrita({act: 'present', expr: 'smug', gaze: 'cam'})); break;
-    case 'hook3': P.push(panrita({...seq(lf, [[0, 'idle', 'neutral'], [W('hook3', 'Rangkanya'), 'proud', 'smug']]), gaze: 'cam'})); break;
+    case 'hook1': P.push(tukang({act: 'push', expr: 'proud', gaze: 'cam'}), sawi({act: 'bounce', expr: 'happy'}), panrita({act: 'push', expr: 'proud', gaze: [0, 1.2, -3]})); break;
+    case 'hook2': P.push(panrita({act: 'present', expr: 'smug', gaze: 'cam'}), sawi({p: [0.6, 0, -0.7], act: 'present', expr: 'happy', gaze: 'cam'})); break;
+    case 'hook3': P.push(panrita({...seq(lf, [[0, 'push', 'proud'], [W('hook3', 'Rangkanya'), 'proud', 'smug']]), gaze: 'cam'}), tukang({p: [0.4, 0, -1.4], act: 'flex', expr: 'proud'})); break;
     case 'nama': P.push(panrita({act: 'point', expr: 'proud', gaze: 'cam', talk: true})); break;
-    case 'lunas': P.push(panrita({...seq(lf, [[0, 'idle', 'neutral'], [18, 'present', 'neutral']]), p: [-1.2, 0, -0.8]}), sawi({p: [-0.1, 0, -0.7], act: 'idle', expr: 'neutral', gaze: [-1.7, 0.3, -1.7]})); break;
-    case 'pasak': P.push(tukang({...seq(lf, [[0, 'flex', 'proud'], [40, 'bounce', 'grin']]), p: [0.5, 0, -0.9]}), sawi({act: 'bounce', expr: 'happy', p: [1.9, 0, -0.8]})); break;
-    case 'kenapa': P.push(panrita({...seq(lf, [[0, 'idle', 'neutral'], [W('kenapa', 'bukan'), 'point', 'proud']]), gaze: 'cam'})); break;
-    case 'rangka': break;
-    case 'mitos': P.push(sambalu({...seq(lf, [[0, 'idle', 'neutral'], [W('mitos', 'tanpa'), 'shrug', 'smug']]), gaze: 'cam'}), anak({p: [-1.6, 0, -0.5], act: 'lookSide', expr: 'worried'})); break;
+    case 'lunas': P.push(tukang({act: 'present', expr: 'proud', gaze: 'cam'}), panrita({...seq(lf, [[0, 'idle', 'neutral'], [18, 'present', 'neutral'], [W('lunas', 'lunas'), 'point', 'proud']]), p: [-1.2, 0, -0.8]}), sawi({p: [-0.1, 0, -0.7], act: 'present', expr: 'happy', gaze: [-1.7, 0.3, -1.7]})); break;
+    case 'pasak': P.push(tukang({...seq(lf, [[0, 'flex', 'proud'], [40, 'bounce', 'grin']]), p: [0.5, 0, -0.9]}), sawi({act: 'bounce', expr: 'happy', p: [1.9, 0, -0.8]}), panrita({act: 'point', expr: 'proud', gaze: [-0.5, 1.0, -1.6]})); break;
+    case 'kenapa': P.push(panrita({...seq(lf, [[0, 'idle', 'neutral'], [W('kenapa', 'bukan'), 'point', 'proud']]), gaze: 'cam'}), tukang({p: [0.9, 0, -0.9], act: 'flex', expr: 'proud'})); break;
+    case 'rangka': P.push(panrita({p: [0, 0, -0.9], act: 'point', expr: 'proud', gaze: [0, 1.1, -3]}), tukang({p: [0.75, 0, -0.9], act: 'flex', expr: 'proud'})); break;
+    case 'mitos': P.push(sambalu({...seq(lf, [[0, 'idle', 'neutral'], [W('mitos', 'tanpa'), 'shrug', 'smug']]), gaze: 'cam'}), anak({p: [-1.6, 0, -0.5], act: 'lookSide', expr: 'worried'}), sawi({act: 'think', expr: 'neutral', gaze: 'cam'})); break;
     case 'liebner': P.push(pejabat({p: [0.9, 0, -0.5], ...seq(lf, [[0, 'idle', 'neutral'], [12, 'present', 'proud']]), gaze: 'cam'})); break;
-    case 'pola': P.push(panrita({...seq(lf, [[0, 'think', 'smug'], [W('pola', 'letak'), 'point', 'proud']]), gaze: 'cam'})); break;
-    case 'tarik': P.push(tukang({p: [-4.0, 0, -1.7], act: 'pull', expr: 'proud', gaze: [-3.2, 1, -3]}), sawi({p: [-3.2, 0, -0.9], act: 'cheer', expr: 'happy'}), anak({p: [-2.2, 0, -0.5], act: 'cheer', expr: 'grin'})); break;
-    case 'unesco': P.push(pejabat({p: [1.2, 0, -0.5], ...seq(lf, [[0, 'idle', 'neutral'], [10, 'present', 'proud']])}), panrita({p: [-0.4, 0, -0.5], act: 'proud', expr: 'happy'}), sambalu({p: [-1.8, 0, -0.4], ...seq(lf, [[0, 'idle', 'neutral'], [W('unesco', 'warisan'), 'cheer', 'grin']])})); break;
+    case 'pola': P.push(panrita({...seq(lf, [[0, 'think', 'smug'], [W('pola', 'letak'), 'point', 'proud']]), gaze: 'cam'}), sawi({act: 'point', expr: 'happy', gaze: [-1.1, 2.3, -0.9]})); break;
+    case 'tarik': P.push(tukang({p: [-4.0, 0, -1.7], act: 'pull', expr: 'proud', gaze: [-3.2, 1, -3]}), sawi({p: [-2.8, 0, -1.0], act: 'cheer', expr: 'happy'}), anak({p: [-2.2, 0, -0.5], act: 'cheer', expr: 'grin'}), sambalu({p: [-5.2, 0, -1.0], act: 'pull', expr: 'proud', gaze: [-3.2, 1, -3]})); break;
+    case 'unesco': P.push(pejabat({p: [0.9, 0, -0.5], ...seq(lf, [[0, 'idle', 'neutral'], [10, 'present', 'proud']])}), panrita({p: [-0.2, 0, -0.5], act: 'proud', expr: 'happy'}), sambalu({p: [-1.3, 0, -0.4], ...seq(lf, [[0, 'idle', 'neutral'], [W('unesco', 'warisan'), 'cheer', 'grin']])})); break;
     case 'catatan': P.push(pejabat({p: [1.0, 0, -0.5], act: 'shrug', expr: 'worried', gaze: 'cam'})); break;
-    case 'layar': P.push(panrita({p: [-1.4, 0, -0.5], act: 'point', expr: 'proud', gaze: [0.2, 1.5, -0.9]})); break;
+    case 'layar': P.push(panrita({p: [-1.4, 0, -0.5], act: 'point', expr: 'proud', gaze: [0.2, 1.5, -0.9]}), anak({p: [0.9, 0, -0.6], act: 'wave', expr: 'happy', gaze: 'cam'})); break;
     case 'mesin': P.push(tukang({p: [-0.4, 0, -0.6], act: 'shrug', expr: 'sad', gaze: [6.4, 1, -10]}), sambalu({p: [-2.2, 0, -0.5], act: 'cross', expr: 'smug', gaze: [6.4, 1, -10]})); break;
     case 'akhir1': P.push(panrita({p: [-0.3, 0, -0.9], act: 'proud', expr: 'neutral', gaze: 'cam'})); break;
     case 'akhir2': P.push(panrita({p: [-0.5, 0, -0.9], act: 'present', expr: 'proud', gaze: [0.7, 0.8, -0.9]}), anak({p: [0.5, 0, -0.8], act: 'wave', expr: 'happy', gaze: 'cam'})); break;

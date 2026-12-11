@@ -1,4 +1,4 @@
-# Bootstrap: unpack pinisi-kit.zip (upload via GitHub web UI) ke root repo, commit semua
+# Bootstrap: unpack pinisi-kit-v3.zip (upload via GitHub web UI) ke root repo, commit semua
 # KECUALI file workflow (GitHub menolak push Actions yang membuat/mengubah workflow;
 # workflow ditambah manual via web UI). Jalankan sekali: Actions > "Unpack Pinisi".
 # PENTING: git reset workflow HARUS setelah git add -A, dan mencakup SEMUA .github/workflows/.
@@ -15,9 +15,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack zip
         run: |
-          ls -la pinisi-kit.zip
-          unzip -o pinisi-kit.zip
-          rm pinisi-kit.zip
+          ls -la pinisi-kit-v3.zip
+          unzip -o pinisi-kit-v3.zip
+          rm pinisi-kit-v3.zip
           ls -la
           test -f src/videos/04_pinisi_kulit_dulu/script.txt && echo "04_pinisi_kulit_dulu OK" || (echo "04_pinisi_kulit_dulu MISSING"; exit 1)
           grep -n "LOOK_DOF" src/engine/look/look.ts

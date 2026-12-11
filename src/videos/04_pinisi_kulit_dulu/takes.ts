@@ -1,5 +1,7 @@
 // 04_pinisi_kulit_dulu camera. Signature of THIS video (differs from 02 and 03): ORBITS around the growing hull (arc), a crane-style wide of the sea launch,
 // a dark POV from INSIDE the hull, macro inserts on pegs/labels. Every key pushes or orbits; none is static.
+// v3 (anti-polos): wide keys tightened WS->FS + smaller fov + bigger push so the hull/characters fill the frame and the big empty sand/sky bands shrink;
+// character keys tightened too. All prop subjects keep the 'prop:' prefix (v2 fix) — never drop it or the camera goes NaN again.
 import {K, type Take, type Kick, type Whip, type Flash, type Props} from '../../engine/camera/takes_api';
 import {T} from '../../engine/core/clock';
 import {SHOT_REAL as R} from './timeline';
@@ -11,55 +13,55 @@ export const PROPS: Props = {
   modernBoat: [[6.4, 0.9, -10], [1.8, 1.0, 0.8]], sailShip: [[-6.2, 1.4, -12], [2.0, 1.8, 0.8]],
 };
 export const TAKES: Take[] = [
-  {name: 'hook1', why: 'WS orbit around a hull that is only ribs (the usual way), cut to the ribs on "rangkanya"', keys: [
-    K(R.hook1, 'prop:hullAll', 'WS', -22, 12, 44, {arc: 26, push: 1.04}),
-    K(T('hook1', 'rangkanya'), 'prop:ribsP', 'MCU', 10, 6, 38, {push: 1.08})]},
+  {name: 'hook1', why: 'FS orbit around a hull that is only ribs (the usual way), cut to the ribs on "rangkanya"', keys: [
+    K(R.hook1, 'prop:hullAll', 'FS', -22, 18, 38, {arc: 38, push: 1.12}),
+    K(T('hook1', 'rangkanya'), 'prop:ribsP', 'MCU', 10, 6, 36, {push: 1.12})]},
   {name: 'hook2', why: 'the Sulawesi master, then the planks on "pinisi"', keys: [
-    K(R.hook2, ['panrita', 'prop:hullAll'], 'MS', 16, 6, 42, {push: 1.04}),
-    K(T('hook2', 'pinisi'), 'prop:plankL', 'CU', 6, 8, 36, {arc: 16, push: 1.08})]},
+    K(R.hook2, ['panrita', 'prop:hullAll'], 'MS', 16, 12, 36, {push: 1.1}),
+    K(T('hook2', 'pinisi'), 'prop:plankL', 'CU', 6, 8, 34, {arc: 16, push: 1.12})]},
   {name: 'hook3', why: 'the shell grows up from the keel; big orbit, label KULIT DULU, then the master on "Rangkanya"', keys: [
-    K(R.hook3, 'prop:hullAll', 'WS', 0, 18, 46, {arc: -34, push: 1.03}),
-    K(T('hook3', 'Rangkanya'), 'panrita', 'MCU', -14, 3, 40, {push: 1.06})]},
+    K(R.hook3, 'prop:hullAll', 'FS', 0, 22, 38, {arc: -44, push: 1.12}),
+    K(T('hook3', 'Rangkanya'), 'panrita', 'MCU', -14, 3, 38, {push: 1.1})]},
   {name: 'nama', why: 'naming the master', keys: [K(R.nama, 'panrita', 'MCU', -12, 3, 40, {push: 1.08})]},
   {name: 'lunas', why: 'keel-laying: master pours water, then the keel on "lunas", the ritual bowl on "upacara"', keys: [
-    K(R.lunas, ['panrita', 'prop:ritualP'], 'MS', 14, 8, 40, {push: 1.04}),
-    K(T('lunas', 'lunas'), 'prop:keelP', 'CU', -10, 12, 34, {arc: 18, push: 1.08})]},
+    K(R.lunas, ['panrita', 'prop:ritualP'], 'MS', 14, 12, 34, {push: 1.1}),
+    K(T('lunas', 'lunas'), 'prop:keelP', 'CU', -10, 12, 32, {arc: 18, push: 1.12})]},
   {name: 'pasak', why: 'planks go up; orbit, then ECU on the pegs on "pasak", builder flexing on "tradisional"', keys: [
-    K(R.pasak, 'prop:hullAll', 'WS', 30, 10, 46, {arc: -32, push: 1.03}),
+    K(R.pasak, 'prop:hullAll', 'FS', 30, 16, 38, {arc: -40, push: 1.12}),
     K(T('pasak', 'pasak'), 'prop:pegsP', 'ECU', 0, 6, 30, {ecu: true, push: 1.1}),
-    K(T('pasak', 'tradisional'), 'tukang', 'MCU', 14, 3, 40, {push: 1.06})]},
+    K(T('pasak', 'tradisional'), 'tukang', 'MCU', 14, 3, 38, {push: 1.1})]},
   {name: 'kenapa', why: 'a long orbit round the finished shell to show the form, master points on "bukan"', keys: [
-    K(R.kenapa, 'prop:hullAll', 'WS', -46, 8, 46, {arc: 62, push: 1.02}),
-    K(T('kenapa', 'bukan'), 'panrita', 'MCU', -12, 3, 40, {push: 1.07})]},
-  {name: 'rangka', why: 'DARK: POV from inside the empty shell by lantern light, ribs go up on "rangka", close on the ribs on "penguat"', keys: [
-    K(R.rangka, 'prop:inside', 'MS', 0, 8, 48, {arc: 18, push: 1.05, occOK: true}),
-    K(T('rangka', 'kulitnya'), 'prop:ribsP', 'CU', 0, 20, 38, {push: 1.1, occOK: true})]},
+    K(R.kenapa, 'prop:hullAll', 'FS', -46, 14, 38, {arc: 70, push: 1.12}),
+    K(T('kenapa', 'bukan'), 'panrita', 'MCU', -12, 3, 38, {push: 1.1})]},
+  {name: 'rangka', why: 'ribs go up on "rangka" with the builders in front of the shell (lantern-lit, mood 0.3 not dark), close on the ribs on "penguat"', keys: [
+    K(R.rangka, 'prop:inside', 'FS', 0, 12, 40, {arc: 24, push: 1.1, occOK: true}),
+    K(T('rangka', 'kulitnya'), 'prop:ribsP', 'CU', 0, 20, 36, {push: 1.14, occOK: true})]},
   {name: 'mitos', why: 'the doubter two-shot, CU on "tanpa"', keys: [
-    K(R.mitos, ['sambalu', 'anak'], 'MS', 12, 5, 42, {push: 1.04}),
-    K(T('mitos', 'tanpa'), 'sambalu', 'CU', 8, 3, 36, {push: 1.08})]},
+    K(R.mitos, ['sambalu', 'anak'], 'MS', 12, 5, 36, {push: 1.1}),
+    K(T('mitos', 'tanpa'), 'sambalu', 'CU', 8, 3, 34, {push: 1.12})]},
   {name: 'liebner', why: 'the expert on the yard, name plate pops on "Horst"', keys: [
     K(R.liebner, 'pejabat', 'MCU', -14, 3, 40, {push: 1.06}),
     K(T('liebner', 'Horst'), 'prop:nameP', 'CU', 0, 6, 30, {push: 1.1})]},
   {name: 'pola', why: 'thought bubble with the hull sketch over the master, then the last peg on "pasak"', keys: [
-    K(R.pola, ['panrita', 'prop:thoughtP'], 'MS', -10, 8, 42, {push: 1.04}),
+    K(R.pola, ['panrita', 'prop:thoughtP'], 'MS', -10, 8, 36, {push: 1.1}),
     K(T('pola', 'pasak'), 'prop:pegsP', 'ECU', 0, 6, 30, {ecu: true, push: 1.1})]},
   {name: 'tarik', why: 'launch: wide side-on orbit over the sea, cut to the rope-pulling village on "menariknya"', keys: [
-    K(R.tarik, 'prop:seaWide', 'WS', -50, 12, 48, {arc: 34, push: 1.03}),
-    K(T('tarik', 'menariknya'), 'prop:crowdP', 'MS', 18, 6, 42, {push: 1.05})]},
+    K(R.tarik, 'prop:seaWide', 'FS', -50, 22, 38, {arc: 44, push: 1.12}),
+    K(T('tarik', 'menariknya'), 'prop:crowdP', 'MS', 18, 6, 36, {push: 1.12})]},
   {name: 'unesco', why: 'the hull afloat; official + master two-shot, stamp CU on "UNESCO", cheer on "warisan"', keys: [
-    K(R.unesco, ['pejabat', 'panrita'], 'MS', 0, 4, 42, {push: 1.04}),
-    K(T('unesco', 'UNESCO'), 'prop:stampP', 'CU', 0, 3, 32, {push: 1.1}),
-    K(T('unesco', 'warisan'), ['sambalu', 'panrita'], 'MS', -10, 4, 42, {push: 1.04})]},
+    K(R.unesco, ['pejabat', 'panrita'], 'MS', 0, 8, 36, {push: 1.1}),
+    K(T('unesco', 'UNESCO'), 'prop:stampP', 'CU', 0, 3, 36, {push: 1.06}),
+    K(T('unesco', 'warisan'), ['sambalu', 'panrita'], 'MS', -10, 4, 36, {push: 1.1})]},
   {name: 'catatan', why: 'the official hedges: "one caveat"', keys: [K(R.catatan, 'pejabat', 'CU', 10, 3, 36, {push: 1.1})]},
   {name: 'layar', why: 'master points at the sail board, ship under sail far out on "tiangnya"', keys: [
-    K(R.layar, ['panrita', 'prop:boardP'], 'MS', -12, 4, 42, {push: 1.04}),
-    K(T('layar', 'merujuk'), 'prop:sailShip', 'MS', 10, 6, 44, {arc: 14, push: 1.04})]},
-  {name: 'mesin', why: 'the modern motorboat with its decorative mast; builder shrugs', keys: [
+    K(R.layar, ['panrita', 'prop:boardP'], 'MS', -12, 8, 36, {push: 1.1}),
+    K(T('layar', 'merujuk'), 'prop:sailShip', 'FS', 10, 6, 38, {arc: 22, push: 1.1})]},
+  {name: 'mesin', why: 'v3: the modern motorboat with its decorative mast; builder shrugs on "aksesoris" (boat key alone — grouping the builders with the boat clipped faces, reverted)', keys: [
     K(R.mesin, 'prop:modernBoat', 'MS', -22, 6, 44, {arc: 20, push: 1.04}),
-    K(T('mesin', 'aksesoris'), 'prop:modernBoat', 'CU', -10, 12, 34, {push: 1.1})]},
-  {name: 'akhir1', why: 'golden hour: the master looks at us', keys: [K(R.akhir1, 'panrita', 'MCU', 0, 3, 38, {push: 1.06})]},
+    K(T('mesin', 'aksesoris'), 'tukang', 'MCU', -10, 6, 36, {push: 1.1})]},
+  {name: 'akhir1', why: 'golden hour: the master looks at us', keys: [K(R.akhir1, 'panrita', 'MCU', 0, 3, 38, {push: 1.1})]},
   {name: 'akhir2', why: 'master and child, hull behind; final slow push', keys: [
-    K(R.akhir2, ['panrita', 'anak'], 'MS', 0, 3, 40, {push: 1.09})]},
+    K(R.akhir2, ['panrita', 'anak'], 'MS', 0, 3, 34, {push: 1.14})]},
 ];
 export const KICKS: Kick[] = [];
 export const WHIPS: Whip[] = [];
